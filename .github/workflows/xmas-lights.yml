@@ -2,7 +2,7 @@ name: Christmas lights
 
 on:
   schedule:
-    - cron: "0 16 * * *" # daily, 03:00 Melbourne (AEDT)
+    - cron: "17 */4 * * *" # every 4 hours, so today's bulb lights up the same day
   workflow_dispatch:
   push:
     branches: [main]

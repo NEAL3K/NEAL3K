@@ -102,7 +102,7 @@ function render(cal) {
     const first = w.contributionDays[0];
     const m = new Date(first.date + "T00:00:00Z").getUTCMonth();
     if (m !== lastMonth) {
-      if (i < nW - 2 && (lastMonth !== -1 || first.weekday === 0)) labels.push(`<text x="${f(xOf(i) - 4)}" y="${TOP - 18}">${MONTHS[m]}</text>`);
+      if (i <= nW - 2 && (lastMonth !== -1 || first.weekday === 0)) labels.push(`<text x="${f(xOf(i) - 4)}" y="${TOP - 18}">${MONTHS[m]}</text>`);
       lastMonth = m;
     }
   });
