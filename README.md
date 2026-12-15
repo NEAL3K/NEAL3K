@@ -1,4 +1,7 @@
-## Hi there 👋
+<p align="center">
+  <img src="./assets/xmas-banner.svg" alt="Merry Christmas from Melbourne — NEAL3K" width="100%">
+</p>
+
 
 <!--
 **NEAL3K/NEAL3K** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
