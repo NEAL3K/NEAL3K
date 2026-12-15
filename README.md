@@ -2,6 +2,14 @@
   <img src="./assets/xmas-banner.svg" alt="Merry Christmas from Melbourne — NEAL3K" width="100%">
 </p>
 
+<p align="center">
+  <img src="./assets/xmas-countdown.svg" alt="Today on a flip calendar, and how many days until Christmas" width="100%">
+</p>
+
+<p align="center">
+  <img src="./assets/xmas-lights.svg" alt="My GitHub contributions over the last year, drawn as a string of Christmas lights" width="100%">
+</p>
+
 
 <!--
 **NEAL3K/NEAL3K** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.

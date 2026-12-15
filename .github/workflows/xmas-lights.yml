@@ -1,0 +1,48 @@
+name: Christmas lights
+
+on:
+  schedule:
+    - cron: "0 16 * * *" # daily, 03:00 Melbourne (AEDT)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/xmas-lights.mjs
+      - .github/workflows/xmas-lights.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-assets
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Draw contributions as Christmas lights
+        env:
+          # Optional: add a classic PAT (read:user) as XMAS_LIGHTS_TOKEN to include private contributions.
+          GITHUB_TOKEN: ${{ secrets.XMAS_LIGHTS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_LOGIN: ${{ github.repository_owner }}
+        run: node scripts/xmas-lights.mjs
+
+      - name: Commit if changed
+        run: |
+          git add assets/xmas-lights.svg
+          if git diff --cached --quiet; then
+            echo "No change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh Christmas lights"
+          git pull --rebase
+          git push
